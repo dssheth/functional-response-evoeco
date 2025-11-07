@@ -3,6 +3,9 @@ import numpy as np
 import plotly.graph_objs as go
 from dash import dcc, html
 from dash.dependencies import Input, Output
+import webbrowser
+from threading import Timer
+import os
 
 # Initialize the Dash app
 app = dash.Dash(__name__)
@@ -82,7 +85,12 @@ def update_plot(a, h):
 
     return fig
 
-# Run the app
 if __name__ == '__main__':
-    app.run(debug=True)
+    def open_browser():
+        webbrowser.open_new("http://127.0.0.1:8050/")
 
+    # Only open in the main process
+    if os.environ.get("WERKZEUG_RUN_MAIN") == "true":
+        Timer(1, open_browser).start()
+
+    app.run(debug=True)
